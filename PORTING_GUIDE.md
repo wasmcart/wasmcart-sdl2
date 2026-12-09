@@ -1778,6 +1778,19 @@ wasmcart-pack --wasm cart.wasm -o game.wasc --players 4        # local multiplay
 wasmcart-pack --wasm cart.wasm -o game.wasc --ws relay.example.com  # net grant (bare domain, repeatable)
 ```
 
+```bash
+# What a launcher shows: the pictures and the words
+wasmcart-pack --wasm cart.wasm --assets assets/ --art art/ -o game.wasc \
+  --title "My Game" --description "What the game is, in a sentence or two." --author "Who made it"
+npx wasmcart check game.wasc    # lists what the cart still lacks
+```
+
+`--art art/` packs `icon.png`, `cover.png`, `screenshot-N.png` (and optional
+`background.jpg`, `logo.png`, `title.png`) so launchers have something to show.
+Every cart meant for players should carry them: see the wasmcart
+[art guide](https://github.com/wasmcart/wasmcart/blob/main/docs/art.md) and
+[AGENTS.md](AGENTS.md).
+
 `--pointer`, `--keyboard` and `--data-channel` are deprecated no-ops. Pointer and
 keyboard are declared by the cart (`WC_FLAG_POINTER`, `WC_FLAG_KEYBOARD`) rather
 than the manifest, and host-supplied peers need no grant at all.

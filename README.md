@@ -16,6 +16,7 @@ for one class of cart author (people porting existing SDL2 games).
 | Doc | What's in it |
 |-----|--------------|
 | [**PORTING_GUIDE.md**](PORTING_GUIDE.md) | ★ The comprehensive guide — writing new carts, porting existing games, the asset API, GL ES 3.0, legacy GL1.x, C++/SFML, threading, and common problems |
+| [**AGENTS.md**](AGENTS.md) | The short version for coding agents: the build, pack and check loop, the done checklist, and the art a cart should carry |
 | [**porting_game_notes.md**](porting_game_notes.md) | Hard-won lessons from 9 upstream game ports (plus 8 original carts) — audio, stdio/WASI, frame-rate mismatch, texture flips, the zero-modified-files strategy |
 | [**OPENARENA_PORT.md**](OPENARENA_PORT.md) | Worked example: [ioquake3](https://github.com/ioquake/ioq3) → wasmcart |
 | [**GL_FULL_GAMES.md**](GL_FULL_GAMES.md) | Feasibility notes for full-size GL game ports |
@@ -94,6 +95,25 @@ emcc -O2 -sSTANDALONE_WASM=1 -sALLOW_MEMORY_GROWTH=1 --no-entry \
 npx wasmcart pack --wasm cart.wasm --name "My Game" -o game.wasc
 npx wasmcart game.wasc --frames 40 --shot out.png
 ```
+
+### Before you share the cart: art and a title
+
+A launcher shows the pictures and words a cart carries, and a cart without
+them is a blank tile. Make an `art/` directory (`icon.png` 512 x 512,
+`cover.png` 600 x 900 with the name on it, three to six `screenshot-N.png`
+taken from the running cart), then pack with it and check the result:
+
+```bash
+npx wasmcart pack --wasm cart.wasm --assets assets/ --art art/ -o game.wasc \
+  --title "My Game" --description "What the game is, in a sentence or two." \
+  --author "Original Author; wasmcart port by You"
+npx wasmcart check game.wasc    # lists what the cart still lacks
+```
+
+Sizes, shapes and how to take the screenshots are in the wasmcart
+[art guide](https://github.com/wasmcart/wasmcart/blob/main/docs/art.md).
+[AGENTS.md](AGENTS.md) is the short checklist for a port (build, pack, art,
+gamepad), written for coding agents and worth copying into the port's repo.
 
 Two traps this recipe steps around, both covered in
 [Common Problems](PORTING_GUIDE.md#common-problems):
